@@ -246,7 +246,22 @@ include 'includes/navbar.php';
     </div>
 </section>
 
+    <!-- Hall Seating Map -->
+<section class="py-5" id="hall-map">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h6 class="text-primary fw-bold text-uppercase mb-1">Venue Layout</h6>
+            <h2 class="fw-bold">Main Hall Seating Map</h2>
+            <p class="text-muted small mb-0">Main Floor &amp; Balcony seating overview (886 seats total)[cite: 1]</p>
+        </div>
 
+        <div class="hall-map-card">
+            <img src="assets/image/system_image/map.png"
+                 onerror="this.onerror=null; this.src='assets/images/Defult_event.png';"
+                 alt="NIIBS Main Hall Seating Map">
+        </div>
+    </div>
+</section>
 
 <!-- =========================================================
      PUBLIC HALL BOOKING REQUEST FORM SECTION
