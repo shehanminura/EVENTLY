@@ -20,7 +20,7 @@ $hero = array_merge([
     ],
     'slides'        => [
         [
-            'image'    => 'assets/image/system_image/hrimage1.png',
+            'image'    => 'assets/image/system_image/hrimage4.png',
             'tag'      => 'Campus Events',
             'title'    => 'Conferences & Tech Symposiums',
             'subtitle' => 'Reserve your front-row seat online in seconds'
@@ -32,11 +32,18 @@ $hero = array_merge([
             'subtitle' => 'Concert-grade acoustics & 4K stage projection'
         ],
         [
-            'image'    => 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1000&q=80',
+            'image'    => 'assets/image/system_image/hrimage3.png',
             'tag'      => 'Group Discounts',
             'title'    => 'Bring Your Batch & Save More',
             'subtitle' => 'Automatic group discounts on multi-seat bookings'
+        ],
+        [
+            'image'    => 'assets/image/system_image/hrimage1.png',
+            'tag'      => 'Main Auditorium',
+            'title'    => 'Grand Cultural & Musical Nights',
+            'subtitle' => 'Concert-grade acoustics & 4K stage projection'
         ]
+
     ]
 ], $heroConfig ?? []);
 ?>

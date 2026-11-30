@@ -128,10 +128,10 @@ include 'includes/navbar.php';
         <div class="row g-4">
             <div class="col-lg-6" data-aos="fade-up">
                 <div class="venue-gallery-card" style="height: 340px;"
-                     data-img="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80"
+                     data-img="assets/image/system_image/stage.png"
                      data-title="Main Stage & Conference Setup"
                      data-desc="Wide wooden stage platform equipped with podiums, wireless microphones, and dual projection screens.">
-                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80"
+                    <img src="assets/image/system_image/stage.png"
                          onerror="this.onerror=null; this.src='assets/image/Defult_event.png';"
                          alt="Main Stage Setup">
                     <div class="venue-gallery-overlay">
@@ -143,10 +143,10 @@ include 'includes/navbar.php';
 
             <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
                 <div class="venue-gallery-card" style="height: 340px;"
-                     data-img="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80"
+                     data-img="assets/image/system_image/midea.png"
                      data-title="Pro Audio & Lighting Control Booth"
                      data-desc="Dedicated sound engineering desk with intelligent stage spotlights and ambient LED wash.">
-                    <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80"
+                    <img src="assets/image/system_image/midea.png"
                          onerror="this.onerror=null; this.src='assets/image/Defult_event.png';"
                          alt="Sound and Lighting">
                     <div class="venue-gallery-overlay">
@@ -158,15 +158,15 @@ include 'includes/navbar.php';
 
             <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
                 <div class="venue-gallery-card" style="height: 340px;"
-                     data-img="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80"
+                     data-img="assets/image/system_image/seat.png"
                      data-title="Tiered Audience Seating & Foyer"
                      data-desc="Cushioned auditorium seating with wide aisles, clear row numbering, and spacious registration lobby.">
-                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80"
+                    <img src="assets/image/system_image/seat.png"
                          onerror="this.onerror=null; this.src='assets/image/Defult_event.png';"
                          alt="Audience Seating">
                     <div class="venue-gallery-overlay">
                         <h6 class="fw-bold mb-1">Tiered Seating &amp; Lobby</h6>
-                        <p class="small text-white text-opacity-75 mb-0">Comfortable 500-seat capacity</p>
+                        <p class="small text-white text-opacity-75 mb-0">Comfortable 880+ seat capacity</p>
                     </div>
                 </div>
             </div>
@@ -448,7 +448,7 @@ include 'includes/navbar.php';
                                 <input type="number" name="expected_participants" id="expectedParticipantsInput"
                                        min="10" max="600" class="form-control bg-light border-0 py-2"
                                        placeholder="e.g., 250" value="<?= htmlspecialchars($_POST['expected_participants'] ?? ''); ?>" required>
-                                <div id="capacityHintText" class="small text-muted mt-1">Maximum hall capacity: 500 guests.</div>
+                                <div id="capacityHintText" class="small text-muted mt-1">Maximum hall capacity: 880 + guests.</div>
                             </div>
                         </div>
 
