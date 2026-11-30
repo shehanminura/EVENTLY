@@ -1,0 +1,286 @@
+/* =========================================
+   REUSABLE CINEMATIC MARKETING HERO SECTION
+   ========================================= */
+.evently-hero {
+    background: linear-gradient(135deg, #070B14 0%, #17153B 50%, #2E236C 100%);
+    color: #ffffff;
+    padding: 85px 0 110px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle Tech Grid Overlay */
+.evently-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Floating Ambient Glow Orbs */
+.hero-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(75px);
+    pointer-events: none;
+    z-index: 1;
+    animation: heroOrbFloat 10s ease-in-out infinite alternate;
+}
+
+.hero-glow-orb.orb-pink {
+    width: 400px;
+    height: 400px;
+    background: rgba(236, 72, 153, 0.25);
+    top: -120px;
+    right: -80px;
+}
+
+.hero-glow-orb.orb-cyan {
+    width: 340px;
+    height: 340px;
+    background: rgba(56, 189, 248, 0.22);
+    bottom: -100px;
+    left: -90px;
+    animation-delay: 2s;
+}
+
+@keyframes heroOrbFloat {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, -25px) scale(1.1); }
+}
+
+/* Animated Gradient Headline Text */
+.hero-gradient-text {
+    background: linear-gradient(90deg, #38BDF8, #818CF8, #F472B6, #38BDF8);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heroTextGradient 6s linear infinite;
+}
+
+@keyframes heroTextGradient {
+    0%   { background-position: 0% center; }
+    100% { background-position: 250% center; }
+}
+
+/* Marketing Stat Pills */
+.hero-kpi-box {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 14px 12px;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-kpi-box:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(56, 189, 248, 0.5);
+}
+
+/* =========================================
+   RIGHT SIDE: AUTO-SLIDING MARKETING SHOWCASE
+   ========================================= */
+.hero-showcase-stage {
+    position: relative;
+    perspective: 1200px;
+    z-index: 2;
+}
+
+.hero-slider-frame {
+    position: relative;
+    height: 430px;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.48);
+    background: #0F172A;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease-out;
+}
+
+@media (max-width: 767.98px) {
+    .hero-slider-frame {
+        height: 330px;
+    }
+}
+
+/* Individual Slides with Crossfade + Ken Burns Zoom */
+.hero-slide-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.85s ease, visibility 0.85s ease;
+    z-index: 1;
+}
+
+.hero-slide-item.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.hero-slide-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+}
+
+.hero-slide-item.active img {
+    animation: heroKenBurns 6.5s ease-out forwards;
+}
+
+@keyframes heroKenBurns {
+    0%   { transform: scale(1); }
+    100% { transform: scale(1.09); }
+}
+
+/* Bottom Gradient Overlay & Slide Marketing Copy */
+.hero-slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 11, 20, 0.15) 0%, rgba(7, 11, 20, 0.35) 50%, rgba(7, 11, 20, 0.94) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 26px;
+    z-index: 3;
+}
+
+/* Top Progress Bars (Instagram/Story Style) */
+.hero-progress-bars {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    gap: 6px;
+    z-index: 5;
+}
+
+.hero-progress-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.hero-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38BDF8, #F472B6);
+    border-radius: 50px;
+}
+
+/* Prev / Next Glass Buttons */
+.hero-nav-arrows {
+    position: absolute;
+    top: 32px;
+    right: 18px;
+    display: flex;
+    gap: 8px;
+    z-index: 5;
+}
+
+.hero-arrow-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.hero-arrow-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.08);
+}
+
+/* Floating Glass Marketing Badges Around Frame */
+.hero-float-pill {
+    position: absolute;
+    z-index: 6;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 16px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: heroFloatBadge 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.hero-float-pill.pill-top-left {
+    top: -16px;
+    left: -14px;
+}
+
+.hero-float-pill.pill-bottom-right {
+    bottom: -16px;
+    right: -12px;
+    animation-delay: 1.5s;
+}
+
+@keyframes heroFloatBadge {
+    0%   { transform: translateY(0px); }
+    100% { transform: translateY(-8px); }
+}
+
+/* =========================================
+   INTERACTIVE MOUSE SPOTLIGHT & PARTICLE TRAIL
+   ========================================= */
+.hero-mouse-spotlight {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(56, 189, 248, 0.24) 0%,
+        rgba(129, 140, 248, 0.14) 35%,
+        rgba(236, 72, 153, 0.08) 58%,
+        transparent 72%
+    );
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    will-change: left, top;
+}
+
+.hero-particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Hide cursor spotlight on touch screens */
+@media (hover: none) and (pointer: coarse) {
+    .hero-mouse-spotlight {
+        display: none;
+    }
+}

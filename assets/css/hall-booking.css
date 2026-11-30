@@ -1,39 +1,6 @@
 /* =========================================
    PUBLIC HALL BOOKING & VENUE SHOWCASE UI
    ========================================= */
-.hall-hero-section {
-    background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%);
-    color: #ffffff;
-    padding: 90px 0 110px;
-    position: relative;
-    overflow: hidden;
-}
-
-.hall-hero-section::after {
-    content: "";
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(236, 72, 153, 0.22) 0%, transparent 70%);
-    top: -120px;
-    right: -100px;
-    pointer-events: none;
-}
-
-.hall-stat-pill {
-    background: rgba(255, 255, 255, 0.10);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 16px;
-    padding: 14px 18px;
-    transition: transform 0.25s ease, background 0.25s ease;
-}
-
-.hall-stat-pill:hover {
-    transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.16);
-}
 
 /* Gallery Showcase Cards */
 .venue-gallery-card {
@@ -101,4 +68,26 @@
 
 [data-bs-theme="dark"] .amenity-card:hover {
     border-color: var(--primary);
-}   
+}
+
+
+/* image map css */
+.hall-map-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.hall-map-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    display: block;
+}
+
+[data-bs-theme="dark"] .hall-map-card {
+    background-color: #1E293B;
+    border-color: #334155;
+} 

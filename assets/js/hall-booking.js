@@ -1,10 +1,57 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // 1. Lightbox Image Preview Modal
-    const galleryCards  = document.querySelectorAll('.venue-gallery-card');
-    const previewModal  = document.getElementById('galleryPreviewModal');
-    const previewImgEl  = document.getElementById('galleryModalImg');
-    const previewTitle  = document.getElementById('galleryModalTitle');
-    const previewDesc   = document.getElementById('galleryModalDesc');
+    const busyDatesList = window.BUSY_HALL_DATES || [];
+    const mainDateInput = document.getElementById('requestedDateInput');
+
+    // 1. Hero Instant Date Availability Checker (Embedded inside includes/hero.php)
+    const quickDateInput = document.getElementById('heroQuickDate');
+    const quickCheckBtn  = document.getElementById('heroQuickCheckBtn');
+    const quickResultBox = document.getElementById('heroQuickResult');
+
+    if (quickCheckBtn && quickDateInput && quickResultBox) {
+        quickCheckBtn.addEventListener('click', function () {
+            const chosenDate = quickDateInput.value;
+            if (!chosenDate) {
+                quickDateInput.focus();
+                return;
+            }
+
+            const conflict = busyDatesList.find(item => item.event_date === chosenDate);
+            quickResultBox.classList.remove('d-none');
+
+            if (conflict) {
+                quickResultBox.innerHTML = `
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 text-warning small mt-2 pt-2 border-top border-white border-opacity-15">
+                        <span><i class="bi bi-x-circle-fill me-1"></i> Occupied by <strong>${conflict.event_name}</strong> on ${chosenDate}.</span>
+                        <span class="badge bg-warning text-dark">Try another date</span>
+                    </div>
+                `;
+            } else {
+                quickResultBox.innerHTML = `
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 text-info small mt-2 pt-2 border-top border-white border-opacity-15">
+                        <span><i class="bi bi-check-circle-fill text-success me-1"></i> <strong>Available!</strong> ${chosenDate} is open for reservation.</span>
+                        <button type="button" id="applyHeroDateBtn" class="btn btn-success btn-sm rounded-pill px-3 fw-semibold">
+                            Book This Date <i class="bi bi-arrow-down ms-1"></i>
+                        </button>
+                    </div>
+                `;
+
+                document.getElementById('applyHeroDateBtn')?.addEventListener('click', function () {
+                    if (mainDateInput) {
+                        mainDateInput.value = chosenDate;
+                        mainDateInput.dispatchEvent(new Event('change'));
+                    }
+                    document.getElementById('booking-request-form')?.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+        });
+    }
+
+    // 2. Gallery Lightbox Image Preview Modal
+    const galleryCards = document.querySelectorAll('.venue-gallery-card');
+    const previewModal = document.getElementById('galleryPreviewModal');
+    const previewImgEl = document.getElementById('galleryModalImg');
+    const previewTitle = document.getElementById('galleryModalTitle');
+    const previewDesc  = document.getElementById('galleryModalDesc');
 
     if (previewModal && typeof bootstrap !== 'undefined') {
         const bsModal = new bootstrap.Modal(previewModal);
@@ -18,10 +65,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 2. Live Participant Capacity Indicator
+    // 3. Live Participant Capacity Indicator
     const partInput    = document.getElementById('expectedParticipantsInput');
     const capacityHint = document.getElementById('capacityHintText');
-    const maxCapacity  = 500;
+    const maxCapacity  = 886;
 
     if (partInput && capacityHint) {
         partInput.addEventListener('input', function () {
@@ -40,13 +87,11 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 3. Busy Date Warning Check
-    const dateInput     = document.getElementById('requestedDateInput');
-    const dateAlertBox  = document.getElementById('busyDateWarning');
-    const busyDatesList = window.BUSY_HALL_DATES || [];
+    // 4. Busy Date Warning Check on Main Form Input
+    const dateAlertBox = document.getElementById('busyDateWarning');
 
-    if (dateInput && dateAlertBox) {
-        dateInput.addEventListener('change', function () {
+    if (mainDateInput && dateAlertBox) {
+        mainDateInput.addEventListener('change', function () {
             const chosen = this.value;
             const conflict = busyDatesList.find(item => item.event_date === chosen);
             if (conflict) {
@@ -58,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 4. Form Time Validation & Submit Loading State
+    // 5. Form Time Validation & Submit Loading State
     const hallForm  = document.getElementById('hallBookingForm');
     const startTime = document.getElementById('startTimeInput');
     const endTime   = document.getElementById('endTimeInput');

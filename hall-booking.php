@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_hall_request']
 }
 
 // =========================================================
-// 2. FETCH UPCOMING SCHEDULED DATES (FOR LIVE AVAILABILITY HINT)
+// 2. FETCH UPCOMING SCHEDULED DATES (FOR LIVE AVAILABILITY)
 // =========================================================
 $busyStmt = $pdo->query("
     SELECT event_name, event_date 
@@ -104,84 +104,15 @@ $busyDates = $busyStmt->fetchAll();
 $prefillName  = $_POST['full_name'] ?? ($_SESSION['full_name'] ?? '');
 $prefillEmail = $_POST['email'] ?? ($_SESSION['email'] ?? '');
 
-$extra_css = ['assets/css/hall-booking.css'];
+// Load Hero CSS + Hall Booking CSS once before Navbar
+$extra_css = ['assets/css/hero.css', 'assets/css/hall-booking.css'];
 include 'includes/navbar.php';
 ?>
 
 <!-- =========================================================
-     HERO SECTION: NIIBS MAIN AUDITORIUM
+     COMMON REUSABLE HERO SECTION
      ========================================================= -->
-<section class="hall-hero-section">
-    <div class="container position-relative" style="z-index: 2;">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-7" data-aos="fade-right">
-                <span class="badge bg-white bg-opacity-10 text-info border border-info border-opacity-25 rounded-pill px-3 py-2 mb-3">
-                    <i class="bi bi-building-check me-1"></i> NIIBS Campus Venue Reservation
-                </span>
-                <h1 class="display-5 fw-extrabold mb-3" style="line-height: 1.2;">
-                    Host Your Next Grand Event at the <span class="text-info">NIIBS Main Auditorium</span>
-                </h1>
-                <p class="lead text-white text-opacity-75 mb-4">
-                    Equipped with modern acoustic engineering, 4K projection, full air-conditioning, and tiered seating for up to 500 guests—ideal for conferences, convocations, cultural festivals, and corporate seminars.
-                </p>
-
-                <div class="d-flex flex-wrap gap-3 mb-5">
-                    <a href="#booking-request-form" class="btn btn-primary-custom btn-lg rounded-pill px-4">
-                        <i class="bi bi-calendar-plus me-2"></i>Request Hall Booking
-                    </a>
-                    <a href="#venue-gallery" class="btn btn-outline-light btn-lg rounded-pill px-4">
-                        <i class="bi bi-images me-2"></i>Explore Venue
-                    </a>
-                </div>
-
-                <!-- Quick Venue Highlights -->
-                <div class="row g-3">
-                    <div class="col-6 col-sm-3">
-                        <div class="hall-stat-pill text-center">
-                            <div class="fs-4 fw-bold text-info">500+</div>
-                            <div class="small text-white text-opacity-75">Seat Capacity</div>
-                        </div>
-                    </div>
-                    <div class="col-6 col-sm-3">
-                        <div class="hall-stat-pill text-center">
-                            <div class="fs-4 fw-bold text-warning">4K</div>
-                            <div class="small text-white text-opacity-75">Laser Visuals</div>
-                        </div>
-                    </div>
-                    <div class="col-6 col-sm-3">
-                        <div class="hall-stat-pill text-center">
-                            <div class="fs-4 fw-bold text-success">100%</div>
-                            <div class="small text-white text-opacity-75">Central A/C</div>
-                        </div>
-                    </div>
-                    <div class="col-6 col-sm-3">
-                        <div class="hall-stat-pill text-center">
-                            <div class="fs-4 fw-bold text-white">24/7</div>
-                            <div class="small text-white text-opacity-75">Backup Power</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Hero Feature Photo -->
-            <div class="col-lg-5" data-aos="fade-left">
-                <div class="venue-gallery-card shadow-lg" style="height: 390px;"
-                     data-img="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=80"
-                     data-title="NIIBS Main Auditorium - Panoramic Stage View"
-                     data-desc="Tiered ergonomic seating with unobstructed stage visibility and concert-grade line-array sound.">
-                    <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=80"
-                         onerror="this.onerror=null; this.src='assets/image/Defult_event.png';"
-                         alt="NIIBS Main Auditorium">
-                    <div class="venue-gallery-overlay">
-                        <span class="badge bg-primary rounded-pill align-self-start mb-2 px-3">Main Auditorium</span>
-                        <h5 class="fw-bold mb-1">Manelwatta Campus, Kelaniya</h5>
-                        <p class="small text-white text-opacity-75 mb-0"><i class="bi bi-zoom-in me-1"></i>Click to inspect venue view</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<?php include 'includes/hero.php'; ?>
 
 <!-- =========================================================
      VENUE PHOTO GALLERY SHOWCASE
@@ -314,6 +245,8 @@ include 'includes/navbar.php';
         </div>
     </div>
 </section>
+
+
 
 <!-- =========================================================
      PUBLIC HALL BOOKING REQUEST FORM SECTION

@@ -1,6 +1,7 @@
 <?php
 require_once 'config/db.php';
-$extra_css = ['assets/css/home.css'];
+
+$extra_css = ['assets/css/hero.css', 'assets/css/home.css'];
 include 'includes/navbar.php';
 
 /**
@@ -26,7 +27,7 @@ function getEventImage($dbPath) {
     $path = str_replace('\\', '/', $path);
     $path = ltrim($path, '/');
 
-    // File name එක විතරක් save වෙලා තිබුණොත් (folder path එක නැතුව) 'assets/images/' එකතු කරන්න
+    // File name එක විතරක් save වෙලා තිබුණොත් 'assets/images/' එකතු කරන්න
     if (strpos($path, '/') === false) {
         $path = 'assets/images/' . $path;
     }
@@ -67,39 +68,17 @@ $stmt->execute($params);
 $events = $stmt->fetchAll();
 ?>
 
-<!-- Hero Section -->
-<section class="hero-section text-center text-lg-start">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-7">
-                <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 rounded-pill px-3 py-2 mb-3">
-                    <i class="bi bi-stars me-1"></i> NIIBS Official Event Platform
-                </span>
-                <h1 class="display-4 fw-extrabold mb-3">
-                    Find What's Happening in <span class="text-info">NIIBS</span>
-                </h1>
-                <p class="lead text-light text-opacity-75 mb-4">
-                    Book. Select. Enjoy. Discover upcoming campus events, pick your favorite seat on the live seat map, and get instant QR E-Tickets.
-                </p>
-                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
-                    <a href="#events" class="btn btn-primary-custom btn-lg rounded-pill px-4">
-                        Explore Events <i class="bi bi-arrow-right ms-2"></i>
-                    </a>
-                    <a href="hall-booking.php" class="btn btn-outline-light btn-lg rounded-pill px-4">
-                        Request Main Hall
-                    </a>
-                </div>
-            </div>
-            <div class="col-lg-5 d-none d-lg-block text-center">
-                <div class="p-4 rounded-4 bg-white bg-opacity-10 border border-light border-opacity-10">
-                    <i class="bi bi-qr-code-scan display-1 text-info mb-3 d-block"></i>
-                    <h5 class="fw-bold">Instant QR E-Tickets</h5>
-                    <p class="small text-light text-opacity-75 mb-0">No more queues or paper tickets. Fast check-in at the hall entrance.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- Reusable Hero Section -->
+<?php
+$heroConfig = [
+    'badge'         => 'NIIBS Official Campus Event Hub',
+    'title'         => 'Book Your Campus Seat <span class="hero-gradient-text">In Seconds</span>',
+    'subtitle'      => 'Explore concerts, academic symposiums, and student festivals at NIIBS. Choose your preferred seat on our live map and receive an instant QR E-Ticket.',
+    'primary_btn'   => ['text' => 'Browse Events', 'url' => '#events', 'icon' => 'bi-ticket-perforated-fill'],
+    'secondary_btn' => ['text' => 'Reserve Main Hall', 'url' => 'hall-booking.php', 'icon' => 'bi-building-check']
+];
+include 'includes/hero.php';
+?>
 
 <!-- Search Bar Section -->
 <section class="search-wrapper">
