@@ -1,0 +1,111 @@
+/* =========================================
+   DARK MODE THEME OVERRIDES
+   ========================================= */
+[data-bs-theme="dark"] {
+    --bg-soft: #0B1120;
+    --dark-slate: #F1F5F9;
+    --text-muted: #94A3B8;
+}
+
+[data-bs-theme="dark"] body {
+    background-color: var(--bg-soft);
+    color: var(--dark-slate);
+}
+
+[data-bs-theme="dark"] #page-loader {
+    background: rgba(11, 17, 32, 0.96);
+}
+
+[data-bs-theme="dark"] .navbar-custom {
+    background: rgba(15, 23, 42, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-bs-theme="dark"] .search-card,
+[data-bs-theme="dark"] .event-card,
+[data-bs-theme="dark"] .step-card,
+[data-bs-theme="dark"] .ticket-card,
+[data-bs-theme="dark"] .card {
+    background-color: #1E293B !important;
+    border-color: #334155 !important;
+    color: #F1F5F9;
+}
+
+[data-bs-theme="dark"] .modal-content {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    color: #F1F5F9;
+}
+
+[data-bs-theme="dark"] .ticket-qr-zone {
+    background-color: #0F172A;
+    border-color: #334155;
+}
+
+[data-bs-theme="dark"] .bg-white {
+    background-color: #111827 !important;
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: #0F172A !important;
+    color: #F1F5F9 !important;
+}
+
+[data-bs-theme="dark"] .text-dark {
+    color: #F1F5F9 !important;
+}
+
+[data-bs-theme="dark"] .seat-btn.available {
+    background-color: #0F172A;
+    border-color: #475569;
+    color: #F1F5F9;
+}
+
+[data-bs-theme="dark"] .seat-btn.booked {
+    background-color: #334155;
+    border-color: #475569;
+    color: #64748B;
+}
+
+[data-bs-theme="dark"] .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #E2E8F0;
+    --bs-table-border-color: #334155;
+    --bs-table-hover-bg: rgba(79, 70, 229, 0.12);
+    --bs-table-hover-color: #FFFFFF;
+}
+
+[data-bs-theme="dark"] .table-light,
+[data-bs-theme="dark"] .table-light th {
+    background-color: #0F172A !important;
+    color: #94A3B8 !important;
+    border-color: #334155 !important;
+}
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+    background-color: #0F172A !important;
+    color: #F1F5F9 !important;
+    border: 1px solid #334155 !important;
+}
+
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.25);
+}
+
+[data-bs-theme="dark"] .nav-pills.bg-white {
+    background-color: #1E293B !important;
+    border: 1px solid #334155;
+}
+
+[data-bs-theme="dark"] .nav-pills .nav-link:not(.active) {
+    color: #CBD5E1;
+}
+
+[data-bs-theme="dark"] .badge.bg-light {
+    background-color: #0F172A !important;
+    color: #E2E8F0 !important;
+    border-color: #334155 !important;
+}

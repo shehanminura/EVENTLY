@@ -30,7 +30,7 @@ $myBookings = $stmt->fetchColumn();
             <div class="card border-0 shadow-sm rounded-4 p-4">
                 <h6 class="text-muted">My QR E-Tickets</h6>
                 <p class="small text-muted mt-2 mb-3">View and download your confirmed event tickets.</p>
-                <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">View E-Tickets</a>
+                <a href="my-tickets.php" class="btn btn-outline-primary btn-sm rounded-pill px-3">View E-Tickets</a>
             </div>
         </div>
     </div>

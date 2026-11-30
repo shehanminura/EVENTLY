@@ -1,5 +1,6 @@
 <?php
 require_once 'config/db.php';
+$extra_css = ['assets/css/home.css'];
 include 'includes/navbar.php';
 
 /**

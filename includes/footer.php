@@ -54,5 +54,24 @@
 
 <!-- Bootstrap 5 JS Bundle -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS Animation JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- SweetAlert2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Custom Global JS -->
+<script src="assets/js/main.js"></script>
+
+<?php if (isset($_SESSION['swal'])): ?>
+<script>
+    Swal.fire({
+        icon: <?= json_encode($_SESSION['swal']['icon']); ?>,
+        title: <?= json_encode($_SESSION['swal']['title']); ?>,
+        text: <?= json_encode($_SESSION['swal']['text']); ?>,
+        confirmButtonColor: '#4F46E5',
+        timer: 3000,
+        timerProgressBar: true
+    });
+</script>
+<?php unset($_SESSION['swal']); endif; ?>
 </body>
 </html>

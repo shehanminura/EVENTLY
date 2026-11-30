@@ -1,0 +1,125 @@
+/* Interactive Virtual Credit/Debit Card (Real ISO Ratio + Shimmer Blink Animation) */
+.virtual-card {
+    width: 100%;
+    max-width: 395px;
+    aspect-ratio: 1.586 / 1;
+    margin: 0 auto 1.75rem;
+    background: linear-gradient(-45deg, #0F172A, #312E81, #4F46E5, #EC4899, #06B6D4);
+    background-size: 300% 300%;
+    border-radius: 20px;
+    padding: 22px 26px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    animation: cardGradientShift 8s ease infinite, cardGlowBlink 3s ease-in-out infinite;
+    transition: transform 0.35s ease;
+    user-select: none;
+}
+
+.virtual-card:hover {
+    transform: translateY(-5px) scale(1.015);
+}
+
+/* Glossy Light Sweep (Blink/Shine Effect) */
+.virtual-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(25deg);
+    animation: cardLightSweep 3.8s infinite;
+    pointer-events: none;
+}
+
+.virtual-card::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+    bottom: -75px;
+    right: -55px;
+    pointer-events: none;
+}
+
+.card-chip {
+    width: 46px;
+    height: 34px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+    position: relative;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.card-chip::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(120, 53, 15, 0.45);
+    border-radius: 3px;
+}
+
+.card-number-display {
+    font-family: 'Courier New', monospace;
+    font-size: clamp(1.05rem, 4vw, 1.38rem);
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-shadow: 0 2px 6px rgba(15, 23, 42, 0.45);
+    white-space: nowrap;
+}
+
+.card-brand-circles {
+    display: inline-flex;
+    align-items: center;
+}
+
+.card-brand-circles span {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.card-brand-circles span:first-child {
+    background: rgba(244, 63, 94, 0.9);
+}
+
+.card-brand-circles span:last-child {
+    background: rgba(251, 191, 36, 0.9);
+    margin-left: -10px;
+}
+
+@keyframes cardGradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes cardLightSweep {
+    0%   { left: -75%; }
+    45%  { left: 135%; }
+    100% { left: 135%; }
+}
+
+@keyframes cardGlowBlink {
+    0%, 100% {
+        box-shadow: 0 14px 30px rgba(79, 70, 229, 0.32), 0 0 0 0 rgba(236, 72, 153, 0);
+    }
+    50% {
+        box-shadow: 0 18px 38px rgba(236, 72, 153, 0.42), 0 0 18px rgba(79, 70, 229, 0.35);
+    }
+}

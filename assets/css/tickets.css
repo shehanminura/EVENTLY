@@ -1,0 +1,192 @@
+/* =========================================
+   CINEMATIC VIP EVENT PASS & QR E-TICKET UI
+   ========================================= */
+.event-pass-card {
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.09);
+    overflow: hidden;
+    border: 1px solid rgba(79, 70, 229, 0.16);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: relative;
+}
+
+.event-pass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 48px rgba(79, 70, 229, 0.16);
+}
+
+/* Top Event Artwork Banner with Gradient Overlay */
+.pass-hero-banner {
+    position: relative;
+    min-height: 165px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 28px;
+    color: #ffffff;
+}
+
+.pass-hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.90) 0%, rgba(49, 46, 129, 0.84) 55%, rgba(236, 72, 153, 0.72) 100%);
+    z-index: 1;
+}
+
+.pass-hero-banner.student-pass::before {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(109, 40, 217, 0.85) 55%, rgba(245, 158, 11, 0.75) 100%);
+}
+
+.pass-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Holographic Shimmer Badge */
+.holo-badge {
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.28));
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    text-transform: uppercase;
+}
+
+/* Info Meta Boxes */
+.pass-meta-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    height: 100%;
+}
+
+.pass-meta-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #64748B;
+    margin-bottom: 3px;
+}
+
+/* Seat Pill Tags */
+.pass-seat-tag {
+    background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 5px 13px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+}
+
+/* Tear-Off Right Stub with Cutout Notches */
+.pass-stub-zone {
+    background: linear-gradient(180deg, #F8FAFC 0%, #EEF2FF 100%);
+    border-left: 2px dashed #CBD5E1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.pass-stub-zone::before,
+.pass-stub-zone::after {
+    content: "";
+    position: absolute;
+    left: -14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--bg-soft, #F8FAFC);
+    border: 1px solid rgba(79, 70, 229, 0.16);
+    z-index: 3;
+}
+
+.pass-stub-zone::before {
+    top: -14px;
+}
+
+.pass-stub-zone::after {
+    bottom: -14px;
+}
+
+@media (max-width: 767.98px) {
+    .pass-stub-zone {
+        border-left: none;
+        border-top: 2px dashed #CBD5E1;
+    }
+    .pass-stub-zone::before,
+    .pass-stub-zone::after {
+        display: none;
+    }
+}
+
+/* Glowing QR Frame */
+.qr-gradient-ring {
+    padding: 5px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #4F46E5, #EC4899, #06B6D4);
+    display: inline-block;
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.22);
+}
+
+.qr-white-inner {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 15px;
+    display: block;
+}
+
+/* Dark Mode Support */
+[data-bs-theme="dark"] .event-pass-card {
+    background-color: #1E293B;
+    border-color: #334155;
+}
+
+[data-bs-theme="dark"] .pass-meta-box {
+    background-color: #0F172A;
+    border-color: #334155;
+}
+
+[data-bs-theme="dark"] .pass-stub-zone {
+    background: linear-gradient(180deg, #0F172A 0%, #1E1B4B 100%);
+    border-color: #475569;
+}
+
+[data-bs-theme="dark"] .pass-stub-zone::before,
+[data-bs-theme="dark"] .pass-stub-zone::after {
+    background-color: #0B1120;
+    border-color: #334155;
+}
+
+/* Clean Ticket Printing */
+@media print {
+    .navbar, .footer-custom, .chatbot-btn, .no-print {
+        display: none !important;
+    }
+    .event-pass-card {
+        box-shadow: none !important;
+        border: 2px solid #4F46E5 !important;
+        break-inside: avoid;
+        margin-bottom: 24px;
+    }
+    .pass-hero-banner::before,
+    .pass-seat-tag {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

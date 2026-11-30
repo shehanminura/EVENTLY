@@ -3,10 +3,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Active page detect කරන්න
 $current_page = basename($_SERVER['PHP_SELF']);
 
-// Role එකට අදාළ Dashboard mapping
 $dashMap = [
     'Admin'        => 'admin_dashboard.php',
     'Student'      => 'student_dashboard.php',
@@ -24,10 +22,28 @@ $dashMap = [
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- AOS Scroll Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Global & Theme CSS (All Pages) -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+
+    <!-- Page-Specific CSS (Dynamic) -->
+    <?php if (!empty($extra_css) && is_array($extra_css)): ?>
+        <?php foreach ($extra_css as $cssFile): ?>
+            <link rel="stylesheet" href="<?= htmlspecialchars($cssFile); ?>">
+        <?php endforeach; ?>
+    <?php endif; ?>
+
+    <!-- Prevent White Flash in Dark Mode -->
+    <script>
+        const savedTheme = localStorage.getItem('evently_theme') || 'light';
+        document.documentElement.setAttribute('data-bs-theme', savedTheme);
+    </script>
 </head>
 <body>
+<?php include __DIR__ . '/loader.php'; ?>
 
 <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
     <div class="container">
@@ -57,11 +73,16 @@ $dashMap = [
             </ul>
 
             <div class="d-flex align-items-center gap-2">
+                <!-- Light / Dark Mode Switcher -->
+                <button type="button" id="themeToggleBtn" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;" title="Switch Light/Dark Mode">
+                    <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                </button>
+
                 <?php if (isset($_SESSION['user_id'])): ?>
                     <a href="<?= $dashMap[$_SESSION['role']] ?? 'index.php'; ?>" class="btn btn-outline-primary rounded-pill px-3 fw-semibold btn-sm">
                         <i class="bi bi-speedometer2 me-1"></i> Dashboard
                     </a>
-                    <a href="logout.php" class="btn btn-danger rounded-pill px-3 fw-semibold btn-sm">
+                    <a href="logout.php" class="btn btn-danger rounded-pill px-3 fw-semibold btn-sm logout-confirm">
                         <i class="bi bi-box-arrow-right me-1"></i> Logout
                     </a>
                 <?php else: ?>

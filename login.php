@@ -49,6 +49,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['role']      = $user['role'];
                 $_SESSION['full_name'] = $profile['full_name'] ?? $user['email'];
 
+                // Login Success SweetAlert Popup
+                $_SESSION['swal'] = [
+                    'icon'  => 'success',
+                    'title' => 'Welcome Back, ' . $_SESSION['full_name'] . '!',
+                    'text'  => 'You have successfully signed in to Evently.'
+                ];
+
                 // Role එක අනුව Dashboard එකට Redirect කරන්න
                 $redirects = [
                     'Admin'        => 'admin_dashboard.php',
@@ -71,7 +78,7 @@ include 'includes/navbar.php';
 <section class="py-5" style="min-height: 75vh; display: flex; align-items: center;">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-md-6 col-lg-5">
+            <div class="col-md-6 col-lg-5" data-aos="zoom-in">
                 <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
                     <div class="text-center mb-4">
                         <div class="step-icon mx-auto mb-3"><i class="bi bi-person-lock"></i></div>
@@ -105,7 +112,7 @@ include 'includes/navbar.php';
                         </div>
 
                         <div class="text-center small text-muted">
-                            Not a NIIBS student? <a href="register.php" class="text-primary fw-semibold text-decoration-none">Create Account</a>
+                            Don't have an account? <a href="register.php" class="text-primary fw-semibold text-decoration-none">Create Account</a>
                         </div>
                     </form>
                 </div>
