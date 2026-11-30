@@ -1,0 +1,94 @@
+/* =========================================
+   HALL MANAGER PORTAL & QR SCANNER UI
+   ========================================= */
+.scanner-viewport-card {
+    background: linear-gradient(145deg, #0F172A 0%, #1E1B4B 100%);
+    border-radius: 22px;
+    padding: 20px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+}
+
+#qr-reader {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #020617;
+    min-height: 260px;
+    border: 2px dashed rgba(129, 140, 248, 0.45);
+}
+
+#qr-reader video {
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+/* Animated Laser Line when Camera is Active */
+.scanner-laser {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #10B981, #34D399, #10B981, transparent);
+    box-shadow: 0 0 14px #10B981;
+    border-radius: 50px;
+    z-index: 5;
+    pointer-events: none;
+    animation: scanLaserMove 2.4s ease-in-out infinite;
+}
+
+@keyframes scanLaserMove {
+    0%   { top: 95px; opacity: 0.2; }
+    50%  { top: 285px; opacity: 1; }
+    100% { top: 95px; opacity: 0.2; }
+}
+
+/* Verification Result Card */
+.verify-result-box {
+    border-radius: 18px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    animation: popVerifyCard 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.verify-result-box.status-valid {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.06) 100%);
+    border: 2px solid #10B981;
+}
+
+.verify-result-box.status-warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(217, 119, 6, 0.06) 100%);
+    border: 2px solid #F59E0B;
+}
+
+.verify-result-box.status-invalid {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, rgba(220, 38, 38, 0.06) 100%);
+    border: 2px solid #EF4444;
+}
+
+@keyframes popVerifyCard {
+    0%   { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Assigned Event Mini Card */
+.assigned-event-card {
+    border-radius: 18px;
+    border: 1px solid #E2E8F0;
+    background: #ffffff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.assigned-event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.10);
+    border-color: var(--primary);
+}
+
+[data-bs-theme="dark"] .assigned-event-card {
+    background-color: #1E293B;
+    border-color: #334155;
+}
