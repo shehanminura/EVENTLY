@@ -1,7 +1,6 @@
 <?php
 require_once 'config/db.php';
 
-$extra_css = ['assets/css/hero.css', 'assets/css/home.css'];
 $extra_css = ['assets/css/hero.css', 'assets/css/home.css', 'assets/css/special-events.css'];
 include 'includes/navbar.php';
 
@@ -19,21 +18,17 @@ function getEventImage($dbPath) {
         return $defaultImg;
     }
 
-    // 1. Online URL එකක් නම් කෙලින්ම return කරන්න
     if (preg_match('/^https?:\/\//i', $path)) {
         return $path;
     }
 
-    // 2. Windows backslashes (\) තිබුණොත් (/) වලට හරවන්න
     $path = str_replace('\\', '/', $path);
     $path = ltrim($path, '/');
 
-    // File name එක විතරක් save වෙලා තිබුණොත් 'assets/images/' එකතු කරන්න
     if (strpos($path, '/') === false) {
         $path = 'assets/images/' . $path;
     }
 
-    // Local file එක ඇත්තටම server එකේ තියෙනවද කියලා check කරන්න
     if (file_exists(__DIR__ . '/' . $path)) {
         return $path;
     }
@@ -46,7 +41,7 @@ $search = isset($_GET['q']) ? trim($_GET['q']) : '';
 $date   = isset($_GET['date']) ? trim($_GET['date']) : '';
 $access = isset($_GET['access']) ? trim($_GET['access']) : '';
 
-// Database Query
+// Database Query (Latest 6 Events)
 $sql = "SELECT * FROM events WHERE status != 'Cancelled'";
 $params = [];
 
@@ -63,15 +58,10 @@ if ($access !== '') {
     $params[':event_type'] = $access;
 }
 
-$sql .= " ORDER BY event_date ASC";
+$sql .= " ORDER BY event_id DESC LIMIT 6";
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $events = $stmt->fetchAll();
-
-// Campus showcase image (uses local system image if present, otherwise clean fallback)
-$campusImg = file_exists(__DIR__ . '/assets/image/system_image/hrimage1.png')
-    ? 'assets/image/system_image/hrimage1.png'
-    : 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=80';
 ?>
 
 <!-- Reusable Hero Section -->
@@ -108,18 +98,18 @@ $campusImg = file_exists(__DIR__ . '/assets/image/system_image/hrimage1.png')
     </div>
 </section>
 
-<!-- All Events Section -->
+<!-- Latest Events Section (Up to 6) -->
 <section id="events" class="py-5 mt-3">
     <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
             <div>
-                <h6 class="text-primary fw-bold text-uppercase mb-1">Upcoming Schedule</h6>
-                <h2 class="fw-bold mb-0">All Campus Events</h2>
+                <h6 class="text-primary fw-bold text-uppercase mb-1">Latest Schedule</h6>
+                <h2 class="fw-bold mb-0">Latest Campus Events</h2>
             </div>
 
             <div class="d-flex align-items-center gap-3">
                 <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2">
-                    <?= count($events); ?> Event<?= count($events) === 1 ? '' : 's'; ?> Available
+                    Showing <?= count($events); ?> of Max 6 Latest Event<?= count($events) === 1 ? '' : 's'; ?>
                 </span>
                 <?php if ($search !== '' || $date !== '' || $access !== ''): ?>
                     <a href="index.php#events" class="text-decoration-none fw-semibold text-danger small">
@@ -235,7 +225,7 @@ $campusImg = file_exists(__DIR__ . '/assets/image/system_image/hrimage1.png')
 
 <script src="assets/js/counter-stats.js" defer></script>
 
-<!--Event info  -->
+<!-- Special Events Highlight Section -->
 <?php include 'includes/special_events.php'; ?>
 
 <!-- How Event Booking System Works -->
