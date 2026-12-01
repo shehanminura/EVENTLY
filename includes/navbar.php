@@ -62,7 +62,7 @@ $dashMap = [
                     <a class="nav-link <?= ($current_page == 'index.php') ? 'active text-primary fw-semibold' : '' ?>" href="index.php">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php#events">Events</a>
+                    <a class="nav-link" <?= ($current_page == 'events.php') ? 'active text-primary fw-semibold' : '' ?>" href="events.php">Events</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="index.php#how-it-works">How It Works</a>
