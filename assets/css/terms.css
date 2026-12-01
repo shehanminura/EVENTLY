@@ -1,0 +1,287 @@
+/* =========================================
+   TERMS & CONDITIONS + PAYMENTS STYLESHEET
+   ========================================= */
+
+.terms-top-bar {
+    position: relative;
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    border-radius: 20px;
+    padding: 15px 22px;
+    margin-top: -26px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.10);
+    transition: box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.terms-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.terms-updated-meta {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748B;
+    text-align: center;
+}
+
+.terms-top-bar.is-fixed {
+    position: fixed;
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1296px, calc(100% - 28px));
+    margin-top: 0;
+    gap: 0;
+    border-radius: 16px;
+    padding: 9px 16px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+    z-index: 1020;
+}
+
+.terms-top-bar.is-fixed .terms-pills-row {
+    justify-content: center;
+    gap: 8px;
+}
+
+.terms-top-bar.is-fixed .terms-jump-pill {
+    padding: 5px 11px;
+    font-size: 0.74rem;
+}
+
+.terms-top-bar.is-fixed .terms-updated-meta {
+    display: none;
+}
+
+.terms-top-spacer {
+    display: none;
+}
+
+.terms-top-spacer.is-active {
+    display: block;
+}
+
+.terms-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #3730A3;
+    background: rgba(99, 102, 241, 0.09);
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    transition: all 0.2s ease;
+}
+
+.terms-jump-pill:hover {
+    background: rgba(79, 70, 229, 0.16);
+    color: #312E81;
+    border-color: rgba(79, 70, 229, 0.38);
+}
+
+.terms-jump-pill.is-active {
+    background: linear-gradient(135deg, #4F46E5, #6366F1);
+    color: #FFFFFF;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.34);
+    font-weight: 700;
+}
+
+.terms-section-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+    scroll-margin-top: 145px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.terms-section-card:hover {
+    border-color: rgba(99, 102, 241, 0.30);
+    box-shadow: 0 16px 38px rgba(30, 27, 75, 0.09);
+}
+
+.terms-num-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(129, 140, 248, 0.22));
+    color: #4338CA;
+    border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.terms-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.terms-list li {
+    line-height: 1.65;
+    font-size: 0.94rem;
+}
+
+.terms-payment-banner {
+    background: linear-gradient(140deg, #090E1A 0%, #16153B 55%, #272262 100%);
+    color: #F8FAFC;
+    border-radius: 22px;
+    padding: 28px;
+    border: 1px solid rgba(165, 180, 252, 0.24);
+    box-shadow: 0 16px 38px rgba(2, 6, 23, 0.22);
+    height: 100%;
+}
+
+.terms-payment-item {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.terms-ack-box {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    border-radius: 20px;
+    padding: 22px 26px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+}
+
+/* =========================================
+   DARK MODE SUPPORT (HIGH CONTRAST)
+   ========================================= */
+[data-bs-theme="dark"] .terms-top-bar,
+body.dark-mode .terms-top-bar,
+.dark-mode .terms-top-bar {
+    background: rgba(16, 23, 42, 0.94);
+    border-color: rgba(129, 140, 248, 0.26);
+    box-shadow: 0 14px 34px rgba(2, 6, 23, 0.58);
+}
+
+[data-bs-theme="dark"] .terms-top-bar.is-fixed,
+body.dark-mode .terms-top-bar.is-fixed,
+.dark-mode .terms-top-bar.is-fixed {
+    background: rgba(11, 17, 32, 0.96);
+    border-color: rgba(129, 140, 248, 0.44);
+    box-shadow: 0 16px 40px rgba(2, 6, 23, 0.78);
+}
+
+[data-bs-theme="dark"] .terms-updated-meta,
+body.dark-mode .terms-updated-meta,
+.dark-mode .terms-updated-meta {
+    color: #94A3B8;
+}
+
+[data-bs-theme="dark"] .terms-section-card,
+[data-bs-theme="dark"] .terms-ack-box,
+body.dark-mode .terms-section-card,
+body.dark-mode .terms-ack-box,
+.dark-mode .terms-section-card,
+.dark-mode .terms-ack-box {
+    background: #10172A;
+    border-color: rgba(148, 163, 184, 0.16);
+    color: #F8FAFC;
+    box-shadow: 0 14px 34px rgba(2, 6, 23, 0.48);
+}
+
+[data-bs-theme="dark"] .terms-jump-pill,
+body.dark-mode .terms-jump-pill,
+.dark-mode .terms-jump-pill {
+    color: #E0E7FF;
+    background: rgba(99, 102, 241, 0.18);
+    border-color: rgba(129, 140, 248, 0.34);
+}
+
+[data-bs-theme="dark"] .terms-jump-pill:hover,
+body.dark-mode .terms-jump-pill:hover,
+.dark-mode .terms-jump-pill:hover {
+    background: rgba(99, 102, 241, 0.30);
+    color: #FFFFFF;
+}
+
+[data-bs-theme="dark"] .terms-jump-pill.is-active,
+body.dark-mode .terms-jump-pill.is-active,
+.dark-mode .terms-jump-pill.is-active {
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(224, 231, 255, 0.58) !important;
+    box-shadow:
+        0 0 0 2px rgba(129, 140, 248, 0.28),
+        0 8px 22px rgba(99, 102, 241, 0.55) !important;
+    font-weight: 700;
+}
+
+[data-bs-theme="dark"] .terms-num-badge,
+body.dark-mode .terms-num-badge,
+.dark-mode .terms-num-badge {
+    background: rgba(99, 102, 241, 0.22);
+    color: #C7D2FE;
+    border-color: rgba(129, 140, 248, 0.35);
+}
+
+[data-bs-theme="dark"] .terms-section-card .text-muted,
+[data-bs-theme="dark"] .terms-ack-box .text-muted,
+body.dark-mode .terms-section-card .text-muted,
+body.dark-mode .terms-ack-box .text-muted,
+.dark-mode .terms-section-card .text-muted,
+.dark-mode .terms-ack-box .text-muted {
+    color: #CBD5E1 !important;
+}
+
+@media (max-width: 991.98px) {
+    .terms-top-bar {
+        padding: 12px 16px;
+    }
+
+    .terms-top-bar.is-fixed {
+        top: 68px;
+        width: calc(100% - 20px);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .terms-top-bar {
+        border-radius: 16px;
+        padding: 10px 12px;
+    }
+
+    .terms-top-bar.is-fixed {
+        top: 62px;
+        width: calc(100% - 16px);
+        padding: 8px 10px;
+    }
+
+    .terms-jump-pill {
+        font-size: 0.72rem;
+        padding: 6px 10px;
+    }
+
+    .terms-section-card,
+    .terms-payment-banner,
+    .terms-ack-box {
+        padding: 20px;
+    }
+}
