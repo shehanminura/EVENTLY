@@ -13,38 +13,37 @@ $hero = array_merge([
     'float_top'     => ['icon' => 'bi-qr-code-scan text-info', 'title' => 'Instant QR Pass', 'sub' => 'Zero-queue gate entry'],
     'float_bottom'  => ['icon' => 'bi-patch-check-fill text-success', 'title' => 'Live Seat Map', 'sub' => 'Real-time seat locking'],
     'stats'         => [
-        ['value' => '500+', 'label' => 'Auditorium Seats', 'color' => 'text-info'],
+        ['value' => '880+', 'label' => 'Auditorium Seats', 'color' => 'text-info'],
         ['value' => '100%', 'label' => 'Digital E-Tickets', 'color' => 'text-warning'],
         ['value' => '24/7', 'label' => 'Instant Booking', 'color' => 'text-success'],
         ['value' => 'VIP',  'label' => 'Group Discounts', 'color' => 'text-white']
     ],
-    'slides'        => [
-        [
-            'image'    => 'assets/image/system_image/hrimage4.png',
-            'tag'      => 'Campus Events',
-            'title'    => 'Conferences & Tech Symposiums',
-            'subtitle' => 'Reserve your front-row seat online in seconds'
-        ],
-        [
-            'image'    => 'assets/image/system_image/hrimage2.png',
-            'tag'      => 'Main Auditorium',
-            'title'    => 'Grand Cultural & Musical Nights',
-            'subtitle' => 'Concert-grade acoustics & 4K stage projection'
-        ],
-        [
-            'image'    => 'assets/image/system_image/hrimage3.png',
-            'tag'      => 'Group Discounts',
-            'title'    => 'Bring Your Batch & Save More',
-            'subtitle' => 'Automatic group discounts on multi-seat bookings'
-        ],
-        [
-            'image'    => 'assets/image/system_image/hrimage1.png',
-            'tag'      => 'Main Auditorium',
-            'title'    => 'Grand Cultural & Musical Nights',
-            'subtitle' => 'Concert-grade acoustics & 4K stage projection'
-        ]
-
+    'slides'        =>[
+    [
+        'image'    => 'assets/image/system_image/hrimage4.png',
+        'tag'      => 'Live Performances',
+        'title'    => 'Music, Voices & Stage Magic',
+        'subtitle' => 'Experience unforgettable live singing and campus nights'
+    ],
+    [
+        'image'    => 'assets/image/system_image/hrimage2.png',
+        'tag'      => 'Cultural Nights',
+        'title'    => 'Energy & Rhythm on Stage',
+        'subtitle' => 'Vibrant student dance showcases and spotlight moments'
+    ],
+    [
+        'image'    => 'assets/image/system_image/hrimage3.png',
+        'tag'      => 'Campus Vibes',
+        'title'    => 'Unforgettable Moments Together',
+        'subtitle' => 'Fun, laughter, and crowd energy across every event'
+    ],
+    [
+        'image'    => 'assets/image/system_image/hrimage1.png',
+        'tag'      => 'Main Auditorium',
+        'title'    => 'Grand 880+ Seat Auditorium',
+        'subtitle' => 'Concert-grade acoustics & 4K stage projection'
     ]
+]
 ], $heroConfig ?? []);
 ?>
 

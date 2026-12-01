@@ -1,0 +1,81 @@
+/* =========================================
+   STUDENT & NON-STUDENT PORTAL UI & THEME
+   ========================================= */
+.portal-hero-banner {
+    background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 28px 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16);
+}
+
+.portal-hero-banner.guest-theme {
+    background: linear-gradient(135deg, #062826 0%, #0F3D3E 55%, #115E59 100%);
+}
+
+.portal-hero-banner::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+    top: -70px;
+    right: -50px;
+    pointer-events: none;
+}
+
+.portal-stat-box {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 22px;
+    height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.portal-stat-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(79, 70, 229, 0.10);
+    border-color: var(--primary);
+}
+
+.portal-event-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portal-event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.10);
+}
+
+.portal-event-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+}
+
+.portal-form-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* Dark Mode Support */
+[data-bs-theme="dark"] .portal-stat-box,
+[data-bs-theme="dark"] .portal-event-card,
+[data-bs-theme="dark"] .portal-form-card {
+    background-color: #1E293B;
+    border-color: #334155;
+    color: #F1F5F9;
+}
