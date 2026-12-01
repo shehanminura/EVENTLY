@@ -1,50 +1,58 @@
-/* Hero Section */
+/* =========================================
+   HOME PAGE STYLESHEET (CLEAN & ORGANIZED)
+   ========================================= */
+
+/* Hero Section (Fallback if hero.css is not loaded) */
 .hero-section {
     background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 60%, #312E81 100%);
-    color: #fff;
+    color: #ffffff;
     padding: 100px 0 120px;
     position: relative;
 }
 
 /* Floating Search Bar */
 .search-wrapper {
-    margin-top: -45px;
     position: relative;
+    margin-top: -45px;
     z-index: 10;
 }
 
 .search-card {
-    background: #fff;
-    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 22px 24px;
     box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
-    padding: 20px;
 }
 
 /* Event Cards */
 .event-card {
-    border: none;
-    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
     overflow: hidden;
-    background: #fff;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
 .event-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+    border-color: var(--primary, #4F46E5);
 }
 
 .event-img-wrapper {
     position: relative;
-    height: 200px;
+    height: 205px;
     overflow: hidden;
+    background: #0F172A;
 }
 
 .event-img-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
     transition: transform 0.4s ease;
 }
 
@@ -55,23 +63,238 @@
 .badge-access {
     position: absolute;
     top: 12px;
-    left: 12px;
+    right: 12px;
     padding: 6px 12px;
     border-radius: 50px;
     font-size: 0.75rem;
     font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    z-index: 2;
 }
 
-/* Step Cards */
-.step-card {
-    background: #fff;
-    border-radius: 16px;
-    padding: 32px 24px;
+/* Event Special Bento Showcase Section */
+.special-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.special-bento-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.special-bento-col.offset-down {
+    margin-top: 28px;
+}
+
+.special-photo-tile {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0F172A;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+    border: 1px solid rgba(99, 102, 241, 0.18);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.special-photo-tile.tall {
+    height: 250px;
+}
+
+.special-photo-tile.short {
+    height: 155px;
+}
+
+.special-photo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.special-photo-tile:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 42px rgba(79, 70, 229, 0.22);
+}
+
+.special-photo-tile:hover img {
+    transform: scale(1.07);
+}
+
+.special-photo-tag {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.special-highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #F8FAFC;
     border: 1px solid #E2E8F0;
-    transition: all 0.3s ease;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.special-highlight-item:hover {
+    border-color: var(--primary, #4F46E5);
+    transform: translateX(3px);
+}
+
+.special-highlight-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(79, 70, 229, 0.12);
+    color: var(--primary, #4F46E5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.btn-event-special {
+    background: linear-gradient(135deg, #4F46E5 0%, #EC4899 100%);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 12px 26px rgba(79, 70, 229, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-event-special:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(236, 72, 153, 0.34);
+}
+
+
+/* How It Works Step Cards */
+.step-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 30px 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .step-card:hover {
-    border-color: var(--primary);
-    box-shadow: 0 12px 24px rgba(79, 70, 229, 0.08);
+    transform: translateY(-4px);
+    border-color: var(--primary, #4F46E5);
+    box-shadow: 0 12px 26px rgba(79, 70, 229, 0.08);
+}
+
+.step-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: rgba(79, 70, 229, 0.12);
+    color: var(--primary, #4F46E5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin: 0 auto 16px;
+}
+
+/* Dark Mode Overrides */
+[data-bs-theme="dark"] .search-card,
+[data-bs-theme="dark"] .event-card,
+[data-bs-theme="dark"] .step-card,
+[data-bs-theme="dark"] .campus-feature-pill,
+[data-bs-theme="dark"] .special-highlight-item {
+    background-color: #1E293B;
+    border-color: #334155;
+    color: #F1F5F9;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .campus-showcase-box {
+        height: 280px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .special-bento-col.offset-down {
+        margin-top: 0;
+    }
+
+    .special-photo-tile.tall {
+        height: 190px;
+    }
+
+    .special-photo-tile.short {
+        height: 130px;
+    }
+}
+
+/* =========================================
+   SPEED COUNT-UP STATS BAR (4 CARDS)
+   ========================================= */
+.stats-counter-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.stats-counter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(79, 70, 229, 0.12);
+    border-color: var(--primary, #4F46E5);
+}
+
+.stats-counter-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.stats-counter-value {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.stats-counter-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #64748B;
+}
+
+/* Dark Mode Support */
+[data-bs-theme="dark"] .stats-counter-card {
+    background-color: #1E293B;
+    border-color: #334155;
+    color: #F1F5F9;
+}
+
+[data-bs-theme="dark"] .stats-counter-label {
+    color: #94A3B8;
 }
