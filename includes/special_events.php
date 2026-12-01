@@ -35,7 +35,7 @@ $specialPhotos = [
 <section id="special-events" class="special-events-section py-5 border-top">
     <div class="container py-2">
         <div class="row align-items-center g-5">
-            <!-- Left: Staggered 4-Photo Collage (Matches Sketch) -->
+            <!-- Left: Staggered 4-Photo Collage -->
             <div class="col-lg-6" data-aos="fade-right">
                 <div class="special-collage-wrap">
                     <!-- Left Column: Tall Top + Short Bottom -->

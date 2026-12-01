@@ -104,15 +104,19 @@ $busyDates = $busyStmt->fetchAll();
 $prefillName  = $_POST['full_name'] ?? ($_SESSION['full_name'] ?? '');
 $prefillEmail = $_POST['email'] ?? ($_SESSION['email'] ?? '');
 
-// Load Hero CSS + Hall Booking CSS once before Navbar
-$extra_css = ['assets/css/hero.css', 'assets/css/hall-booking.css'];
+
+$extra_css = ['assets/css/mini-hero.css', 'assets/css/hall-booking.css'];
 include 'includes/navbar.php';
 ?>
 
-<!-- =========================================================
-     COMMON REUSABLE HERO SECTION
-     ========================================================= -->
-<?php include 'includes/hero.php'; ?>
+<?php
+$miniHero = [
+    'tag'       => 'Current Page',
+    'page_name' => 'Hall Booking'
+];
+include 'includes/mini_hero.php';
+?>
+
 
 <!-- =========================================================
      VENUE PHOTO GALLERY SHOWCASE
@@ -132,7 +136,7 @@ include 'includes/navbar.php';
                      data-title="Main Stage & Conference Setup"
                      data-desc="Wide wooden stage platform equipped with podiums, wireless microphones, and dual projection screens.">
                     <img src="assets/image/system_image/stage.png"
-                         onerror="this.onerror=null; this.src='assets/image/Defult_event.png';"
+                         onerror="this.onerror=null; this.src='assets/images/Defult_event.png';"
                          alt="Main Stage Setup">
                     <div class="venue-gallery-overlay">
                         <h5 class="fw-bold mb-1">Main Stage &amp; Podium</h5>
@@ -147,7 +151,7 @@ include 'includes/navbar.php';
                      data-title="Pro Audio & Lighting Control Booth"
                      data-desc="Dedicated sound engineering desk with intelligent stage spotlights and ambient LED wash.">
                     <img src="assets/image/system_image/midea.png"
-                         onerror="this.onerror=null; this.src='assets/image/Defult_event.png';"
+                         onerror="this.onerror=null; this.src='assets/images/Defult_event.png';"
                          alt="Sound and Lighting">
                     <div class="venue-gallery-overlay">
                         <h6 class="fw-bold mb-1">Sound &amp; Stage Lighting</h6>
@@ -162,7 +166,7 @@ include 'includes/navbar.php';
                      data-title="Tiered Audience Seating & Foyer"
                      data-desc="Cushioned auditorium seating with wide aisles, clear row numbering, and spacious registration lobby.">
                     <img src="assets/image/system_image/seat.png"
-                         onerror="this.onerror=null; this.src='assets/image/Defult_event.png';"
+                         onerror="this.onerror=null; this.src='assets/images/Defult_event.png';"
                          alt="Audience Seating">
                     <div class="venue-gallery-overlay">
                         <h6 class="fw-bold mb-1">Tiered Seating &amp; Lobby</h6>
@@ -246,13 +250,13 @@ include 'includes/navbar.php';
     </div>
 </section>
 
-    <!-- Hall Seating Map -->
+<!-- Hall Seating Map -->
 <section class="py-5" id="hall-map">
     <div class="container">
         <div class="text-center mb-4">
             <h6 class="text-primary fw-bold text-uppercase mb-1">Venue Layout</h6>
             <h2 class="fw-bold">Main Hall Seating Map</h2>
-            <p class="text-muted small mb-0">Main Floor &amp; Balcony seating overview (886 seats total)[cite: 1]</p>
+            <p class="text-muted small mb-0">Main Floor &amp; Balcony seating overview (886 seats total)</p>
         </div>
 
         <div class="hall-map-card">
@@ -448,7 +452,7 @@ include 'includes/navbar.php';
                                 <input type="number" name="expected_participants" id="expectedParticipantsInput"
                                        min="10" max="600" class="form-control bg-light border-0 py-2"
                                        placeholder="e.g., 250" value="<?= htmlspecialchars($_POST['expected_participants'] ?? ''); ?>" required>
-                                <div id="capacityHintText" class="small text-muted mt-1">Maximum hall capacity: 880 + guests.</div>
+                                <div id="capacityHintText" class="small text-muted mt-1">Maximum hall capacity: 880+ guests.</div>
                             </div>
                         </div>
 
