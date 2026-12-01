@@ -55,9 +55,9 @@
 }
 
 .seat-btn.selected {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
+    background: #4F46E5 !important;
+    border-color: #4F46E5 !important;
+    color: #FFFFFF !important;
     box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
     transform: translateY(-2px);
 }
@@ -81,4 +81,24 @@
     height: 18px;
     border-radius: 5px;
     display: inline-block;
+}
+
+/* DARK MODE - SELECTED SEAT COLOR FIX */
+
+body.dark-mode .seat-btn.selected,
+[data-bs-theme="dark"] .seat-btn.selected {
+    background: #4F46E5 !important;
+    background-color: #4F46E5 !important;
+    border: 2px solid #818CF8 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.6) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Selected Seat Hover */
+body.dark-mode .seat-btn.selected:hover,
+[data-bs-theme="dark"] .seat-btn.selected:hover {
+    background: #4338CA !important;
+    border-color: #A5B4FC !important;
+    color: #FFFFFF !important;
 }

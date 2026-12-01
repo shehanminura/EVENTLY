@@ -1,6 +1,6 @@
 <?php
 require_once 'config/db.php';
-$extra_css = ['assets/css/seat-map.css'];
+$extra_css = ['assets/css/seat-map.css']; 
 include 'includes/navbar.php';
 
 // 1. Validate Event ID
