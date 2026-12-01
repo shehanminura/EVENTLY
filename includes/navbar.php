@@ -57,20 +57,27 @@ $dashMap = [
         </button>
 
         <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium gap-lg-3">
-                <li class="nav-item">
-                    <a class="nav-link <?= ($current_page == 'index.php') ? 'active text-primary fw-semibold' : '' ?>" href="index.php">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" <?= ($current_page == 'events.php') ? 'active text-primary fw-semibold' : '' ?>" href="events.php">Events</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.php#how-it-works">How It Works</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link <?= ($current_page == 'hall-booking.php') ? 'active text-primary fw-semibold' : '' ?>" href="hall-booking.php">Hall Booking</a>
-                </li>
-            </ul>
+    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium gap-lg-3">
+        <li class="nav-item">
+            <a class="nav-link <?= ($current_page == 'index.php') ? 'active text-primary fw-semibold' : '' ?>" href="index.php">Home</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link <?= ($current_page == 'events.php') ? 'active text-primary fw-semibold' : '' ?>" href="events.php">Events</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link <?= ($current_page == 'hall-booking.php') ? 'active text-primary fw-semibold' : '' ?>" href="hall-booking.php">Hall Booking</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link <?= ($current_page == 'about.php') ? 'active text-primary fw-semibold' : '' ?>" href="about.php">About Us</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link <?= ($current_page == 'terms.php') ? 'active text-primary fw-semibold' : '' ?>" href="terms.php">Terms &amp; Conditions</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link <?= ($current_page == 'contact.php') ? 'active text-primary fw-semibold' : '' ?>" href="contact.php">Contact Us</a>
+        </li>
+    </ul>
+</div>
 
             <div class="d-flex align-items-center gap-2">
                 <!-- Light / Dark Mode Switcher -->

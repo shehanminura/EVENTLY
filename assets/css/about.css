@@ -1,0 +1,217 @@
+/* =========================================
+   ABOUT US PAGE STYLESHEET (EVENTLY)
+   ========================================= */
+.convention-feature-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+}
+
+.convention-quote-box {
+    border-left: 3.5px solid #4F46E5;
+    padding: 12px 16px;
+    border-radius: 0 14px 14px 0;
+    background: rgba(79, 70, 229, 0.06);
+}
+
+.convention-event-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #3730A3;
+    background: rgba(99, 102, 241, 0.10);
+    border: 1px solid rgba(99, 102, 241, 0.22);
+}
+
+.about-visual-frame {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #0F172A;
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+    flex-shrink: 0;
+}
+
+.about-visual-frame img {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    display: block;
+}
+
+.about-visual-badge {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    right: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.84);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(165, 180, 252, 0.25);
+    color: #F8FAFC;
+}
+
+.convention-side-card {
+    background: linear-gradient(145deg, #0F172A 0%, #1E1B4B 58%, #2E2A72 100%);
+    color: #F8FAFC;
+    border-radius: 22px;
+    padding: 24px;
+    border: 1px solid rgba(165, 180, 252, 0.22);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.convention-perk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.convention-perk-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.convention-perk-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(129, 140, 248, 0.24);
+    color: #E0E7FF;
+}
+
+.about-pillar-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 20px;
+    padding: 26px;
+    height: 100%;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.about-pillar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(30, 27, 75, 0.10);
+    border-color: rgba(99, 102, 241, 0.35);
+}
+
+.about-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+    background: rgba(79, 70, 229, 0.12);
+    color: #4F46E5;
+}
+
+.about-cta-banner {
+    border-radius: 24px;
+    padding: 40px 32px;
+    color: #FFFFFF;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%);
+    border: 1px solid rgba(165, 180, 252, 0.22);
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18);
+}
+
+/* Dark Mode Support */
+[data-bs-theme="dark"] .convention-feature-card,
+[data-bs-theme="dark"] .about-pillar-card,
+body.dark-mode .convention-feature-card,
+body.dark-mode .about-pillar-card {
+    background: #10172A;
+    border-color: rgba(148, 163, 184, 0.16);
+    color: #F8FAFC;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+}
+
+[data-bs-theme="dark"] .convention-feature-card .text-muted,
+[data-bs-theme="dark"] .about-pillar-card .text-muted,
+body.dark-mode .convention-feature-card .text-muted,
+body.dark-mode .about-pillar-card .text-muted {
+    color: #CBD5E1 !important;
+}
+
+[data-bs-theme="dark"] .convention-feature-card .border-top,
+body.dark-mode .convention-feature-card .border-top {
+    border-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+[data-bs-theme="dark"] .convention-quote-box,
+body.dark-mode .convention-quote-box {
+    background: rgba(99, 102, 241, 0.12);
+    border-left-color: #818CF8;
+}
+
+[data-bs-theme="dark"] .convention-event-pill,
+body.dark-mode .convention-event-pill {
+    color: #E0E7FF;
+    background: rgba(99, 102, 241, 0.18);
+    border-color: rgba(129, 140, 248, 0.35);
+}
+
+@media (max-width: 575.98px) {
+    .convention-feature-card,
+    .convention-side-card,
+    .about-pillar-card {
+        padding: 20px;
+    }
+
+    .about-visual-frame img {
+        height: 205px;
+    }
+}
+.about-visual-frame2 {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0F172A;
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    flex-shrink: 0;
+}
+
+.about-visual-frame2 img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+    .about-visual-frame2 img {
+        height: 165px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .about-visual-frame2 img {
+        height: 135px;
+    }
+}
