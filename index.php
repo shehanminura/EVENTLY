@@ -64,7 +64,7 @@ $stmt->execute($params);
 $events = $stmt->fetchAll();
 ?>
 
-<!-- Reusable Hero Section -->
+<!-- Hero Section -->
 <?php include 'includes/hero.php'; ?>
 
 <!-- Search Bar Section -->

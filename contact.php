@@ -141,7 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden;">
             <div style="background: linear-gradient(135deg, #0f172a, #312e81); color: #ffffff; padding: 20px 24px;">
                 <h2 style="margin: 0; font-size: 18px;">New Contact Inquiry - Evently</h2>
-                <p style="margin: 4px 0 0; font-size: 12px; color: #c7d2fe;">NIIBS Campus Event &amp; Auditorium Platform</p>
+                <p style="margin: 4px 0 0; font-size: 12px; color: #c7d2fe;">NIIBS Campus Event & Auditorium Platform</p>
             </div>
             <div style="padding: 22px 24px; color: #1e293b; font-size: 14px; line-height: 1.6;">
                 <p style="margin: 0 0 10px;"><strong>Sender Name:</strong> ' . htmlspecialchars($old['name']) . '</p>
@@ -193,7 +193,7 @@ include 'includes/mini_hero.php';
             <div class="col-md-4" data-aos="fade-up">
                 <div class="contact-info-card">
                     <div class="contact-icon-badge"><i class="bi bi-geo-alt-fill"></i></div>
-                    <h5 class="fw-bold mb-2">Campus &amp; Convention Venue</h5>
+                    <h5 class="fw-bold mb-2">Campus & Convention Venue</h5>
                     <p class="text-muted small mb-0">
                         Nāgānanda International Institute for Buddhist Studies (NIIBS), Kelaniya, Sri Lanka.
                     </p>
@@ -205,7 +205,7 @@ include 'includes/mini_hero.php';
                     <div class="contact-icon-badge" style="background: rgba(16, 185, 129, 0.12); color: #10B981;">
                         <i class="bi bi-envelope-at-fill"></i>
                     </div>
-                    <h5 class="fw-bold mb-2">Event &amp; Booking Desk</h5>
+                    <h5 class="fw-bold mb-2">Event & Booking Desk</h5>
                     <p class="text-muted small mb-1">
                         For ticket passes, hall requests, and payment references:
                     </p>
@@ -233,7 +233,7 @@ include 'includes/mini_hero.php';
              2. MESSAGE FORM & QUICK ASSISTANCE PANEL
              ========================================================= -->
         <div class="row g-4 align-items-stretch">
-            <div class="col-lg-7 d-flex" data-aos="fade-right">
+            <div class="col-lg-7 d-flex" data-aos="fade-right" ng-app="contactApp" ng-controller="ContactCtrl">
                 <div class="contact-form-card w-100">
                     <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-3 fw-semibold">
                         Send a Message
@@ -243,15 +243,16 @@ include 'includes/mini_hero.php';
                         Choose a quick topic below or fill out the form—your message goes straight to the Evently Admin inbox.
                     </p>
 
+                    <!-- Quick Topic Pills (AngularJS ng-repeat) -->
                     <div class="d-flex flex-wrap gap-2 mb-4">
-                        <?php foreach ($topics as $t): ?>
-                            <button type="button"
-                                    class="contact-topic-pill <?= ($old['topic'] === $t) ? 'is-selected' : ''; ?>"
-                                    data-topic="<?= htmlspecialchars($t); ?>">
-                                <i class="bi bi-tag"></i>
-                                <span><?= htmlspecialchars($t); ?></span>
-                            </button>
-                        <?php endforeach; ?>
+                        <button type="button"
+                                class="contact-topic-pill"
+                                ng-repeat="t in topics"
+                                ng-class="{'is-selected': form.topic === t}"
+                                ng-click="selectTopic(t)">
+                            <i class="bi bi-tag"></i>
+                            <span>{{ t }}</span>
+                        </button>
                     </div>
 
                     <?php if ($formStatus !== null): ?>
@@ -261,7 +262,7 @@ include 'includes/mini_hero.php';
                         </div>
                     <?php endif; ?>
 
-                    <form method="POST" action="contact.php" id="contactInquiryForm">
+                    <form method="POST" action="contact.php" id="contactInquiryForm" ng-submit="onSubmit()">
                         <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
 
                         <div class="row g-3">
@@ -289,14 +290,15 @@ include 'includes/mini_hero.php';
 
                             <div class="col-md-6">
                                 <label for="contactTopicSelect" class="form-label small fw-semibold">Inquiry Topic *</label>
-                                <select class="form-select rounded-3 py-2" id="contactTopicSelect" name="topic" required>
-                                    <option value="" disabled <?= $old['topic'] === '' ? 'selected' : ''; ?>>Select a topic</option>
-                                    <?php foreach ($topics as $t): ?>
-                                        <option value="<?= htmlspecialchars($t); ?>" <?= ($old['topic'] === $t) ? 'selected' : ''; ?>>
-                                            <?= htmlspecialchars($t); ?>
-                                        </option>
-                                    <?php endforeach; ?>
+                                <select class="form-select rounded-3 py-2"
+                                        id="contactTopicSelect"
+                                        ng-model="form.topic"
+                                        required>
+                                    <option value="" disabled>Select a topic</option>
+                                    <option ng-repeat="t in topics" value="{{ t }}">{{ t }}</option>
                                 </select>
+                                <!-- Hidden input sends the exact clean topic string to PHP -->
+                                <input type="hidden" name="topic" value="{{ form.topic }}">
                             </div>
 
                             <div class="col-md-6">
@@ -310,18 +312,27 @@ include 'includes/mini_hero.php';
                             </div>
 
                             <div class="col-12">
-                                <label for="contactMessage" class="form-label small fw-semibold">Message *</label>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="contactMessage" class="form-label small fw-semibold mb-0">Message *</label>
+                                    <span class="small text-muted">{{ form.message.length || 0 }} / 1000 chars</span>
+                                </div>
                                 <textarea class="form-control rounded-3"
                                           id="contactMessage"
                                           name="message"
                                           rows="4"
+                                          maxlength="1000"
+                                          ng-model="form.message"
                                           placeholder="Share details about your event ticket, hall date, or payment inquiry..."
-                                          required><?= htmlspecialchars($old['message']); ?></textarea>
+                                          required></textarea>
                             </div>
 
                             <div class="col-12 pt-2">
-                                <button type="submit" id="contactSubmitBtn" class="btn btn-primary-custom rounded-pill px-5 py-2.5 fw-semibold">
-                                    <i class="bi bi-send-fill me-2"></i>Send Inquiry
+                                <button type="submit"
+                                        id="contactSubmitBtn"
+                                        class="btn btn-primary-custom rounded-pill px-5 py-2.5 fw-semibold"
+                                        ng-disabled="isSubmitting">
+                                    <span ng-if="!isSubmitting"><i class="bi bi-send-fill me-2"></i>Send Inquiry</span>
+                                    <span ng-if="isSubmitting"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Sending...</span>
                                 </button>
                             </div>
                         </div>
@@ -337,7 +348,7 @@ include 'includes/mini_hero.php';
                         </span>
                         <h3 class="fw-bold mb-2">Looking for Something Specific?</h3>
                         <p class="small text-white text-opacity-75 mb-4">
-                            Jump directly to event listings, auditorium reservations, or our payment &amp; booking guidelines.
+                            Jump directly to event listings, auditorium reservations, or our payment & booking guidelines.
                         </p>
 
                         <div class="d-flex flex-column gap-3">
@@ -357,7 +368,7 @@ include 'includes/mini_hero.php';
 
                             <a href="terms.php" class="contact-quick-link">
                                 <span class="fw-semibold small">
-                                    <i class="bi bi-shield-check text-info me-2"></i>Terms &amp; Payment Rules
+                                    <i class="bi bi-shield-check text-info me-2"></i>Terms & Payment Rules
                                 </span>
                                 <i class="bi bi-arrow-right"></i>
                             </a>
@@ -383,5 +394,13 @@ include 'includes/mini_hero.php';
     </div>
 </section>
 
-<script src="assets/js/contact.js" defer></script>
+<script>
+    window.CONTACT_INIT = <?= json_encode([
+        'topics'  => $topics,
+        'topic'   => $old['topic'],
+        'message' => $old['message']
+    ], JSON_HEX_TAG | JSON_HEX_AMP); ?>;
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="assets/js/contact.js"></script>
 <?php include 'includes/footer.php'; ?>
